@@ -289,10 +289,10 @@ function processLineItems(orders) {
     const tags = (order.tags || '').split(',').map(t => t.trim().toLowerCase());
     if (!tags.includes('magic')) continue;
     const { utm_source, utm_medium, utm_campaign, utm_content, utm_term } = extractUTM(order.note_attributes);
-    const month = order.created_at
-      ? new Date(order.created_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(0, 7)
+    const date = order.created_at
+      ? new Date(order.created_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
       : '';
-    if (!month) continue;
+    if (!date) continue;
     const lineItems = order.line_items || [];
     const numItems  = Math.max(lineItems.length, 1);
     const totalTaxP = Math.round(parseFloat(order.total_tax || '0') * 100);
@@ -316,10 +316,10 @@ function processLineItems(orders) {
       const discP  = Math.round(parseFloat(item.total_discount || '0') * 100);
       const taxP   = Math.round(totalTaxP / numItems);
       const ref    = refundMap[String(item.id)] || { returnAmountP: 0, returnQty: 0 };
-      const rk = `${utm_source}|${utm_medium}|${utm_campaign}|${utm_content}|${utm_term}|${productType}|${productTitle}|${month}`;
+      const rk = `${utm_source}|${utm_medium}|${utm_campaign}|${utm_content}|${utm_term}|${productType}|${productTitle}|${date}`;
       if (!rowMap[rk]) {
         rowMap[rk] = { utm_source, utm_medium, utm_campaign, utm_content, utm_term,
-          product_type: productType, product_title: productTitle, month,
+          product_type: productType, product_title: productTitle, date,
           _ids: new Set(), grossP: 0, discP: 0, taxP: 0, returnP: 0, netItems: 0 };
       }
       rowMap[rk]._ids.add(String(order.id));
