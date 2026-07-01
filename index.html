@@ -993,7 +993,7 @@ function doDownloadTSV(rows) {
       r.utm_content || '', r.utm_term || '',
       r.product_type || '', r.product_title || '',
       referringChannel(r.utm_medium), referringPlatform(r.utm_source),
-      r.date, r.date ? r.date.slice(0, 7) : '',
+      r.date || r.month || '', r.month || (r.date ? r.date.slice(0, 7) : ''),
       r.orders, r.gross_sales, r.discounts,
       r.returns, r.net_sales, r.shipping,
       r.duties, r.additional_fees, r.taxes,
